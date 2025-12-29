@@ -3,6 +3,7 @@
     <ion-content>
       <div class="menu-header">
         <img src="assets/icon/favicon.png" alt="Logo" class="menu-logo" />
+      
         <div class="menu-user" *ngIf="user$ | async as user">
           <p class="typo-title">{{ user.name }}</p>
           <p class="typo-caption">{{ user.email }}</p>
