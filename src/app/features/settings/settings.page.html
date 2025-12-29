@@ -1,0 +1,36 @@
+<app-header title="Settings" [showMenu]="true"></app-header>
+
+<ion-content>
+  <div class="app-page">
+    <section class="app-section">
+      <app-card title="Tema" subtitle="Modo claro / oscuro">
+        <ion-item lines="none">
+          <ion-label>Preferencia</ion-label>
+          <ion-select
+            [value]="preference"
+            (ionChange)="onThemeChange($event.detail.value)"
+            interface="popover"
+          >
+            <ion-select-option value="system">Automático</ion-select-option>
+            <ion-select-option value="light">Claro</ion-select-option>
+            <ion-select-option value="dark">Oscuro</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-text color="medium">
+          <p class="typo-caption">Si eliges un modo manual, se guarda y reemplaza al modo del dispositivo.</p>
+        </ion-text>
+      </app-card>
+    </section>
+
+    <section class="app-section">
+      <app-card title="Tipografía" subtitle="Roles tipográficos">
+        <div class="type-demo">
+          <h2 class="typo-title">Título con fuente de display</h2>
+          <p class="typo-body">Este párrafo usa la fuente de cuerpo definida en los tokens globales.</p>
+          <p class="typo-caption">Caption con fuente de cuerpo y tamaño reducido.</p>
+          <p class="typo-body typo-mono">Código / mono: const total = 120;</p>
+        </div>
+      </app-card>
+    </section>
+  </div>
+</ion-content>

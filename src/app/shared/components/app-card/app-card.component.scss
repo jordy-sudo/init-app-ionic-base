@@ -1,0 +1,10 @@
+ion-card {
+  --background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: none;
+  border-radius: 16px;
+}
+
+ion-card-title {
+  font-family: var(--font-title);
+}

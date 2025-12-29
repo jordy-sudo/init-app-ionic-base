@@ -1,0 +1,96 @@
+<!-- <app-header slot="m" title="Bienvenido" [showBack]="false"></app-header> -->
+ 
+<ion-content [fullscreen]="true" class="login-page">
+  <div class="login-shell ion-padding">
+    <!-- Branding / Intro -->
+    <div class="brand">
+      <!-- si tienes logo -->
+      <!-- <img src="assets/images/logo.svg" alt="Logo" class="brand__logo" /> -->
+      <h1 class="typo-title brand__title">Iniciar sesión</h1>
+      <p class="typo-body brand__subtitle">Accede con tu correo y contraseña para continuar.</p>
+    </div>
+
+    <app-card title="Acceso" subtitle="Ingresa tus credenciales">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+        <!-- Email -->
+        <ion-item class="field" lines="none">
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-input
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            formControlName="email"
+            placeholder="nombre@empresa.com"
+            [clearInput]="true"
+          ></ion-input>
+        </ion-item>
+
+        @if (form.get('email')?.touched && form.get('email')?.invalid) {
+          <ion-note class="field__error" color="danger">
+            Ingresa un correo válido.
+          </ion-note>
+        }
+
+        <!-- Password -->
+        <ion-item class="field" lines="none">
+          <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+          <ion-input
+            [type]="showPassword ? 'text' : 'password'"
+            autocomplete="current-password"
+            formControlName="password"
+            placeholder="••••••••"
+          ></ion-input>
+
+          <ion-button
+            fill="clear"
+            size="small"
+            slot="end"
+            type="button"
+            class="toggle-pass"
+            (click)="showPassword = !showPassword"
+          >
+            <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        @if (form.get('password')?.touched && form.get('password')?.invalid) {
+          <ion-note class="field__error" color="danger">
+            La contraseña es obligatoria.
+          </ion-note>
+        }
+
+        <!-- Error general -->
+        @if (errorMessage) {
+          <div class="alert">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            <span class="typo-caption">{{ errorMessage }}</span>
+          </div>
+        }
+
+        <!-- Actions -->
+        <div class="actions">
+          <ion-button
+            expand="block"
+            type="submit"
+            class="btn-primary"
+            [disabled]="form.invalid || loading"
+          >
+            @if (loading) {
+              <app-loading name="crescent" slot="start"></app-loading>
+            }
+            {{ loading ? 'Validando...' : 'Entrar' }}
+          </ion-button>
+
+          <ion-button fill="clear" type="button" class="btn-link">
+            ¿Olvidaste tu contraseña?
+          </ion-button>
+        </div>
+      </form>
+    </app-card>
+
+    <!-- Footer -->
+    <p class="footer typo-caption">
+      Al continuar, aceptas nuestras políticas de uso.
+    </p>
+  </div>
+</ion-content>

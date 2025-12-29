@@ -1,0 +1,46 @@
+:root {
+  --app-heading-spacing: 0.02em;
+}
+
+body,
+ion-app {
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  color: var(--app-text);
+}
+
+.typo-title {
+  font-family: var(--font-title);
+  font-size: var(--text-title-size);
+  font-weight: var(--text-title-weight);
+  line-height: var(--text-title-line);
+  letter-spacing: var(--app-heading-spacing);
+}
+
+.typo-subtitle {
+  font-family: var(--font-title);
+  font-size: var(--text-subtitle-size);
+  font-weight: var(--text-subtitle-weight);
+  line-height: var(--text-subtitle-line);
+  color: var(--app-text-muted);
+}
+
+.typo-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-line);
+}
+
+.typo-caption {
+  font-family: var(--font-body);
+  font-size: var(--text-caption-size);
+  font-weight: var(--text-caption-weight);
+  line-height: var(--text-caption-line);
+  color: var(--app-text-muted);
+}
+
+.typo-mono {
+  font-family: var(--font-mono);
+}

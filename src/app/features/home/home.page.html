@@ -1,0 +1,27 @@
+<app-header title="Inicio" [showMenu]="true"></app-header>
+
+<ion-content>
+  <div class="app-page">
+    <section class="app-section" *ngIf="loading">
+      <app-loading message="Consultando usuarios..."></app-loading>
+    </section>
+
+    <section class="app-section" *ngIf="!loading && errorMessage">
+      <app-empty-state title="Ocurrió un problema" [description]="errorMessage" icon="alert-circle-outline"></app-empty-state>
+    </section>
+
+    <section class="app-section" *ngIf="!loading && !errorMessage && users.length === 0">
+      <app-empty-state title="Sin usuarios" description="No hay usuarios para mostrar" icon="people-circle-outline"></app-empty-state>
+    </section>
+
+    <ion-list *ngIf="!loading && !errorMessage && users.length > 0">
+      <ion-item *ngFor="let user of users">
+        <ion-label>
+          <h2 class="typo-title">{{ user.name }}</h2>
+          <p class="typo-body">{{ user.email }}</p>
+        </ion-label>
+        <ion-note slot="end" class="typo-caption">{{ user.phone || 'N/A' }}</ion-note>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

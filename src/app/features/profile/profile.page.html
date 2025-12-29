@@ -1,0 +1,12 @@
+<app-header title="Perfil" [showMenu]="true"></app-header>
+
+<ion-content>
+  <div class="app-page" *ngIf="user$ | async as user">
+    <ion-item lines="none">
+      <ion-label>
+        <h2 class="typo-title">{{ user.name }}</h2>
+        <p class="typo-body">{{ user.email }}</p>
+      </ion-label>
+    </ion-item>
+  </div>
+</ion-content>

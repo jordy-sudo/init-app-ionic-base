@@ -1,0 +1,9 @@
+ion-toolbar {
+  --background: var(--app-surface);
+  --color: var(--app-text);
+}
+
+.app-header__icon-btn {
+  --background: transparent;
+  --color: var(--app-text);
+}

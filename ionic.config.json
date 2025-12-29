@@ -1,0 +1,7 @@
+{
+  "name": "initApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

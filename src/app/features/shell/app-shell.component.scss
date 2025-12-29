@@ -1,0 +1,30 @@
+ion-menu {
+  --width: 280px;
+  --background: var(--app-surface);
+}
+
+.menu-header {
+  padding: 24px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.menu-logo {
+  width: 120px;
+  height: auto;
+}
+
+.menu-user p {
+  margin: 0;
+}
+
+ion-item.selected {
+  --background: var(--app-surface-alt);
+  font-weight: 600;
+}
+
+.logout-list {
+  margin-top: 24px;
+}

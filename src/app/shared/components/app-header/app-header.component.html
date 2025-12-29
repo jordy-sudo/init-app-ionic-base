@@ -1,0 +1,23 @@
+<ion-header class="app-header" translucent="true">
+  <ion-toolbar class="app-header__toolbar">
+    <ion-buttons slot="start" class="app-header__start">
+      @if (showMenu) {
+        <ion-menu-button class="app-header__icon-btn"></ion-menu-button>
+      }
+      @if (showBack) {
+        <ion-back-button
+          class="app-header__icon-btn"
+          defaultHref="/app/home"
+        ></ion-back-button>
+      }
+    </ion-buttons>
+
+    <ion-title class="app-header__title typo-title">
+      {{ title }}
+    </ion-title>
+
+    <ion-buttons slot="end" class="app-header__end">
+      <ng-content select="[slot=actions]"></ng-content>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
